@@ -1,7 +1,7 @@
 mafredri/zsh-async
 zsh-users/zsh-completions
-"${HOME}/.zsh/completion"
-"${HOME}/.zsh/custom"
+"${HOME}/.zsh/completion/completion.zsh"
+#"${HOME}/.zsh/custom/*.zsh"
 
 #romkatv/zsh-bench kind:path
 olets/zsh-abbr    kind:defer
