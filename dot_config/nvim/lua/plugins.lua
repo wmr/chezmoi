@@ -12,6 +12,7 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
+  { url = "https://codeberg.org/andyg/leap.nvim" },
   { "williamboman/mason.nvim", build = ":MasonUpdate" },
   { "neovim/nvim-lspconfig" },
   { "hrsh7th/cmp-nvim-lsp" },
@@ -33,25 +34,15 @@ require("lazy").setup({
   { "nvim-tree/nvim-tree.lua" },     -- file explorer
   { "nvim-tree/nvim-web-devicons" }, -- dev icons
   { "mfussenegger/nvim-dap" },       -- debugging
-  { "rcarriga/nvim-dap-ui",       dependencies = { "mfussenegger/nvim-dap", "nvim-neotest/nvim-nio" } },
+  { "rcarriga/nvim-dap-ui",       dependencies = { 
+      "mfussenegger/nvim-dap", 
+      "nvim-neotest/nvim-nio" 
+    } 
+  },
   { "catppuccin/nvim",            name = "catppuccin" },
   { "feline-nvim/feline.nvim" }, -- status line
   { "folke/tokyonight.nvim" },
   { "folke/which-key.nvim",       lazy = true },
-  {
-    "folke/flash.nvim",
-    event = "VeryLazy",
-    ---@type Flash.Config
-    opts = {},
-    -- stylua: ignore
-    keys = {
-      { "s",     mode = { "n", "x", "o" }, function() require("flash").jump() end,              desc = "Flash" },
-      { "S",     mode = { "n", "x", "o" }, function() require("flash").treesitter() end,        desc = "Flash Treesitter" },
-      { "r",     mode = "o",               function() require("flash").remote() end,            desc = "Remote Flash" },
-      { "R",     mode = { "o", "x" },      function() require("flash").treesitter_search() end, desc = "Treesitter Search" },
-      { "<c-s>", mode = { "c" },           function() require("flash").toggle() end,            desc = "Toggle Flash Search" },
-    },
-  },
   {
     "L3MON4D3/LuaSnip",
     -- follow latest release.
@@ -107,10 +98,13 @@ require("lazy").setup({
     end,
   },
   {
-    "simrat39/rust-tools.nvim",
-    dependencies = {
-      "neovim/nvim-lspconfig"
-    }
+    'mrcjkb/rustaceanvim',
+    -- To avoid being surprised by breaking changes,
+    -- I recommend you set a version range
+    version = '^9',
+    -- This plugin implements proper lazy-loading (see :h lua-plugin-lazy).
+    -- No need for lazy.nvim to lazy-load it.
+    lazy = false,
   },
   "sindrets/diffview.nvim",
   "ray-x/guihua.lua", -- tools for developing plugins

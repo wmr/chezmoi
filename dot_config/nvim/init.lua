@@ -1,4 +1,4 @@
-vim.opt.termguicolors = true -- need to be set before feline plugin is loaded
+vim.opt.termguicolors = true
 
 require("plugins") -- load plugins
 
@@ -88,10 +88,6 @@ require'nvim-tree'.setup({
 })
 
 
-local ctp_feline = require('catppuccin.groups.integrations.feline')
-
--- ctp_feline.setup()
-
 -- cmp plugin --
 local cmp = require'cmp'
 
@@ -157,11 +153,11 @@ cmp.setup.cmdline(':', {
 -- Set up lspconfig.
 local capabilities = require'cmp_nvim_lsp'.default_capabilities()
 -- Replace <YOUR_LSP_SERVER> with each lsp server you've enabled.
-require'lspconfig'['gopls'].setup {
+vim.lsp.config('gopls', {
   capabilities = capabilities
-}
-require'lspconfig'['ols'].setup({})
-require'lspconfig'['clangd'].setup({
+})
+vim.lsp.config('ols', {})
+vim.lsp.config('clangd', {
   server = {
     on_attach = function(_, bufnr) 
       local bufopts = { noremap = true, silent = true, buffer = bufnr }
@@ -169,26 +165,22 @@ require'lspconfig'['clangd'].setup({
     end
   }
 })
-require'lspconfig'['zls'].setup({
+vim.lsp.config('zls', {
   build_on_save_step = "check"
 })
-require'lspconfig'['pyright'].setup({})
+vim.lsp.config('pyright', {})
+vim.lsp.enable({'gopls', 'ols', 'clangd', 'zls', 'pyright'})
 
-require'feline'.setup({
-  components = ctp_feline.get(),
-})
-
-require'rust-tools'.setup({
-  server = {
-    on_attach = function(_, bufnr)
-      vim.keymap.set("n", "<C-space>", self.hover_actions.hover_actions, { buffer = bufnr })
-      vim.keymap.set("n", "<Leader>a", self.code_action_group.code_action_group, { buffer = bfnr })
-    end,
-  },
-})
+--require'rust-tools'.setup({
+--  server = {
+--    on_attach = function(_, bufnr)
+--      vim.keymap.set("n", "<C-space>", self.hover_actions.hover_actions, { buffer = bufnr })
+--      vim.keymap.set("n", "<Leader>a", self.code_action_group.code_action_group, { buffer = bfnr })
+--    end,
+--  },
+--})
 
 require'go'.setup()
-require'feline'.winbar.setup()
 require'gitsigns'.setup {
   signs = {
     add          = { text = '│' },
@@ -235,8 +227,6 @@ require'oil'.setup({
     enabled = true
   },
 })
-
-require'flash'.treesitter({})
 
 -- Cmd+V paste
 vim.g.neovide_input_use_logo = 1
